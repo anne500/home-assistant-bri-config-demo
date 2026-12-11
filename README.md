@@ -14,7 +14,7 @@ Validate Home Assistant configuration through YAML linting and five automated ch
 
 ## 🧭 Explore the project
 
-[🟦 Foundation](#foundation) · [🧩 Contributions](#contributions) · [🗺️ Roadmap](#roadmap) · [🏗️ Architecture](#architecture) · [🚀 Setup](#setup) · [🧪 Results & verification](#verification) · [🗂️ Evidence & guides](#evidence) · [🟪 Thesis connection](#research) · [🎨 Visual standard](VISUAL_STYLE.md)
+[🟦 Foundation](#foundation) · [🧩 Contributions](#contributions) · [🗺️ Roadmap](#roadmap) · [🏗️ Architecture](#architecture) · [🚀 Setup](#setup) · [🧪 Results & verification](#verification) · [🔐 Security verification](#security) · [🗂️ Evidence & guides](#evidence) · [🟪 Thesis connection](#research) · [🎨 Visual standard](VISUAL_STYLE.md)
 
 <a id="foundation"></a>
 
@@ -66,6 +66,8 @@ These are local baseline checks. The [CI workflow](.github/workflows/demo2-ci.ym
 
 ## 🧪 Results and verification
 
+**Historical functional baseline (before advisory remediation):**
+
 ![Verified CI counts and measurements](assets/verification-results.svg)
 
 🟢 [Fresh CI passed on December 11, 2026](https://github.com/anne500/home-assistant-bri-config-demo/actions/runs/48837079373) at [7b1235f](https://github.com/anne500/home-assistant-bri-config-demo/commit/7b1235f12e686c576a702407ebb82ef09ba594c3).
@@ -81,13 +83,35 @@ The five checks cover configuration directory, configuration.yaml, YAML file pre
 
 [Full verification record and CI evidence](docs/VERIFICATION_20261211.md)
 
+<a id="security"></a>
+
+## 🔐 Security remediation and verification | December 11, 2026
+
+![Advisory-specific architecture and before/after test graph](assets/security-verification-20261211.svg)
+
+🟢 **YAML lint and 5/5 configuration tests passed after inherited workflow cleanup.** [Verified implementation commit](https://github.com/anne500/home-assistant-bri-config-demo/commit/47b867e04e7c9a4bdcab4530f8ff2bdabeeeb271) · [CI evidence](https://github.com/anne500/home-assistant-bri-config-demo/actions/runs/48843369783)
+
+| Check | Before | After |
+|---|---|---|
+| YAML lint | Pass | Pass |
+| Configuration tests | 5/5 | 5/5 |
+| Unused inherited BRI workflow | Present | Removed from imports |
+| Active workflow HA/orjson install | None | None |
+
+The original inherited workflow remains available in Git history; no active configuration tests were changed.
+
+[🔐 Full security verification record](docs/SECURITY_VERIFICATION_20261211.md) · [Official advisory](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/) · [Comparative research matrix](https://github.com/anne500/release-truth/blob/main/docs/verification/BRI_COMPARATIVE_EVIDENCE_20261211.md)
+
+Scope: configuration-only validation, not Home Assistant runtime security certification.
+
 <a id="evidence"></a>
 
 ## 🗂️ Evidence and guides
 
 | Artifact | Purpose |
 |---|---|
-| [Verification record](docs/VERIFICATION_20261211.md) | Fresh CI source, results and limits |
+| [Verification record](docs/VERIFICATION_20261211.md) | Historical functional CI results and limits |
+| [Security verification](docs/SECURITY_VERIFICATION_20261211.md) | Advisory response, fresh CI, dependency evidence and boundaries |
 | [CI workflow](.github/workflows/demo2-ci.yml) | Reproducible job definitions |
 | [Configuration](config/) | YAML inputs |
 | [Test implementation](tests/test_yaml_config.py) | Five configuration tests |

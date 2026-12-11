@@ -12,3 +12,9 @@
 ## 🟢 Verified configuration-only acceptance
 
 [Run 48843369783, job 150189045251](https://github.com/anne500/home-assistant-bri-config-demo/actions/runs/48843369783/job/150189045251): YAML lint passed; 5 passed in 0.04 s. Python 3.10.22; install log lists pytest 9.2.0, PyYAML 6.0.4, yamllint 1.38.0 and no Home Assistant/orjson packages. This is not runtime security certification.
+
+## 🎨 Security workflow and regression evidence
+
+![Security architecture and regression graph](../assets/security-verification-20261211.svg)
+
+The five original configuration checks passed both before and after the cleanup. No runtime dependency upgrade is needed for the active configuration-only workflow.

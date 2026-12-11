@@ -1,29 +1,58 @@
-## 🟣 Doctoral BRI research demonstration #2
+# 🏡 Home Assistant BRI Config Demo #2
 
-**Scope:** Home Assistant configuration structure and YAML (YAML Ain't Markup Language) validation.
+![Project overview and reading map](assets/readme-overview.svg)
 
-```mermaid
-flowchart LR
- A[Configuration files] --> B[YAML lint]
- B --> C[Five pytest checks]
- C --> D[CI status]
- classDef purple fill:#ede9fe,stroke:#7c3aed,color:#2e1065
- classDef green fill:#dcfce7,stroke:#16a34a,color:#052e16
- class A,B,C purple
- class D green
-```
+**🟦 Learn engineering · 🟩 Portfolio evidence · 🟪 PhD research**
 
-| Check | Evidence |
-|---|---|
-| Configuration directory | Present |
-| configuration.yaml | Required |
-| YAML files | Required |
-| YAML parsing | PyYAML safe_load |
-| Tab characters | Rejected |
+Validate Home Assistant configuration through YAML linting and five automated checks.
 
-[Five implemented tests](tests/test_yaml_config.py) · [CI workflow](.github/workflows/demo2-ci.yml) · [CI runs](https://github.com/anne500/home-assistant-bri-config-demo/actions)
+[![CI](https://github.com/anne500/home-assistant-bri-config-demo/actions/workflows/demo2-ci.yml/badge.svg)](https://github.com/anne500/home-assistant-bri-config-demo/actions/workflows/demo2-ci.yml)
+![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
+![Home%20Assistant](https://img.shields.io/badge/Home%20Assistant-Examples-18BCF2?logo=homeassistant&logoColor=white)
+![Scope](https://img.shields.io/badge/Scope-Configuration%20baseline-7C3AED)
+[![Verified](https://img.shields.io/badge/Verified-5%2F5%20tests-15803D)](https://github.com/anne500/home-assistant-bri-config-demo/actions/runs/48837079373)
 
-### ▶ Reproduce
+## 🧭 Explore the project
+
+[🟦 Foundation](#foundation) · [🧩 Contributions](#contributions) · [🗺️ Roadmap](#roadmap) · [🏗️ Architecture](#architecture) · [🚀 Setup](#setup) · [🧪 Results & verification](#verification) · [🗂️ Evidence & guides](#evidence) · [🟪 Thesis connection](#research) · [🎨 Visual standard](VISUAL_STYLE.md)
+
+<a id="foundation"></a>
+
+## 🟦 Foundation and provenance
+
+This doctoral research demonstration builds on inherited Home Assistant custom-configuration examples. It is separate from the Darsh Shah/freeCodeCamp learning series. Original example documentation and the inherited [license](LICENSE) are retained below.
+
+<a id="contributions"></a>
+
+## 🧩 Baseline and contributions
+
+| Origin | Item | Scope or contribution | Verification |
+|---|---|---|---|
+| 🟦 Inherited foundation | Home Assistant examples | Custom component and configuration examples | [Original documentation](#attribution) |
+| 🧩 Implemented adaptation | Configuration baseline | YAML files and lint configuration | [Config](config/) |
+| 🧩 Implemented extension | Five automated checks | Directory, required file, YAML presence, parseability, no tabs | [Tests](tests/test_yaml_config.py) |
+| 🧩 Implemented extension | Dedicated CI workflow | YAML lint and pytest | [Workflow](.github/workflows/demo2-ci.yml) |
+| 🟡 Planned extension | Runtime validation | Home Assistant execution and evidence interface | [Roadmap](#roadmap) |
+
+<a id="roadmap"></a>
+
+## 🗺️ Research roadmap
+
+![Implemented baseline and proposed roadmap](assets/research-roadmap.svg)
+
+<a id="architecture"></a>
+
+## 🏗️ Workflow architecture
+
+![Implemented workflow architecture](assets/architecture.svg)
+
+The dedicated CI job checks out the repository, installs Python dependencies, runs yamllint and executes five pytest checks. It does not start a Home Assistant instance.
+
+<a id="setup"></a>
+
+## 🚀 Setup and reproduction
+
+Use Python 3.10 as configured in the CI workflow. In an isolated environment:
 
 ```bash
 python -m pip install pytest pyyaml yamllint
@@ -31,13 +60,60 @@ python -m yamllint .
 python -m pytest -q
 ```
 
-This is a syntax/structure baseline, not validation of Home Assistant runtime behavior, physical devices or a live GenAI agent. Historical successful execution was previously reported; new verification is tracked separately.
+These are local baseline checks. The [CI workflow](.github/workflows/demo2-ci.yml) defines the hosted execution. No hardware or LLM API key is needed for this scope.
 
-[Comparative research evidence](https://github.com/anne500/release-truth/blob/main/docs/verification/BRI_COMPARATIVE_EVIDENCE_20261211.md)
+<a id="verification"></a>
 
----
+## 🧪 Results and verification
 
-# Examples of Home Assistant custom config
+![Verified CI counts and measurements](assets/verification-results.svg)
+
+🟢 [Fresh CI passed on December 11, 2026](https://github.com/anne500/home-assistant-bri-config-demo/actions/runs/48837079373) at [7b1235f](https://github.com/anne500/home-assistant-bri-config-demo/commit/7b1235f12e686c576a702407ebb82ef09ba594c3).
+
+| Metric | Observed |
+|---|---:|
+| YAML lint | Pass |
+| Configuration tests | 5/5 passed |
+| Pytest duration | 0.04 s |
+| CI job | Success |
+
+The five checks cover configuration directory, configuration.yaml, YAML file presence, YAML parsing, and tab characters.
+
+[Full verification record and CI evidence](docs/VERIFICATION_20261211.md)
+
+<a id="evidence"></a>
+
+## 🗂️ Evidence and guides
+
+| Artifact | Purpose |
+|---|---|
+| [Verification record](docs/VERIFICATION_20261211.md) | Fresh CI source, results and limits |
+| [CI workflow](.github/workflows/demo2-ci.yml) | Reproducible job definitions |
+| [Configuration](config/) | YAML inputs |
+| [Test implementation](tests/test_yaml_config.py) | Five configuration tests |
+| [Visual standard](VISUAL_STYLE.md) | Consistent reading map and architecture palette |
+| [Comparative research evidence](https://github.com/anne500/release-truth/blob/main/docs/verification/BRI_COMPARATIVE_EVIDENCE_20261211.md) | Cross-case research analysis |
+
+## ⚠️ Limitations and next steps
+
+These checks do not establish Home Assistant runtime functionality, device behavior or full integration compatibility. Live model analysis and runtime validation remain future work.
+
+<a id="research"></a>
+
+## 🟪 Thesis connection
+
+IDS901-3 doctoral research investigates generative AI (GenAI) for Build, Release and Integration (BRI) engineering. This demonstration isolates configuration integration and validation. [ReleaseTruth](https://github.com/anne500/release-truth) separately studies release decision quality, source evidence and safeguards. A shared evidence interface is proposed, not implemented. No productivity or production-safety improvement is claimed.
+
+<a id="attribution"></a>
+
+## 📚 Attribution and original documentation
+
+The inherited Home Assistant examples remain subject to their original license. The doctoral BRI workflow, validation and documentation are distinct project contributions.
+
+<details>
+<summary>Read inherited Home Assistant example documentation</summary>
+
+### Examples of Home Assistant custom config
 
 Home Assistant can be extended in many different ways. This repository contains a collection of examples how to customize Home Assistant. This repository is organized like your config directory, copying any file to your config directory in the same path as it is in this repo will allow you to use it. Refer to the header of each example for further instructions how to get started.
 
@@ -45,3 +121,5 @@ Home Assistant can be extended in many different ways. This repository contains 
  - **Panels:** these are custom panels that can be included in the frontend using [the `panel_custom` component][panel-custom].
 
 [panel-custom]: https://home-assistant.io/components/panel_custom/
+
+</details>
